@@ -37,7 +37,7 @@ STRATOS AI researches a company using publicly accessible sources, analyzes busi
 ## Quick start (Windows PowerShell)
 
 ```powershell
-git clone https://github.com/YOUR_USERNAME/STRATOS-AI.git
+git clone https://github.com/TheRealAJ-Cypher/STRATOS-AI.git
 cd STRATOS-AI
 
 py -3.11 -m venv .venv
