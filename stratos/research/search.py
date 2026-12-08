@@ -3,16 +3,19 @@ from urllib.parse import urlparse
 from stratos.config import settings
 from stratos.schemas import Source
 
+
 def _domain(url: str) -> str:
     try:
         return urlparse(url).netloc.lower().replace("www.", "")
     except Exception:
         return ""
 
+
 def search_web(query: str, limit: int | None = None) -> list[Source]:
     limit = limit or settings.max_search_results
     rows = []
     now = datetime.now(timezone.utc).isoformat()
+
     if settings.tavily_api_key:
         try:
             from tavily import TavilyClient
@@ -38,7 +41,7 @@ def search_web(query: str, limit: int | None = None) -> list[Source]:
 
     try:
         from ddgs import DDGS
-        with DDGS() as ddgs:
+        with DDGS(timeout=10) as ddgs:
             results = ddgs.text(query, max_results=limit)
             for item in results or []:
                 url = item.get("href") or item.get("url") or ""
