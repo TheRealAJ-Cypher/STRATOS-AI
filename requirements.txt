@@ -1,0 +1,14 @@
+streamlit>=1.40,<2
+langgraph>=0.2,<2
+langchain-core>=0.3,<2
+langchain-ollama>=0.2,<1
+pydantic>=2.8,<3
+pydantic-settings>=2.4,<3
+python-dotenv>=1,<2
+requests>=2.32,<3
+beautifulsoup4>=4.12,<5
+trafilatura>=1.12,<3
+ddgs>=9,<10
+tavily-python>=0.5,<1
+pymupdf>=1.24,<2
+pytest>=8,<9
